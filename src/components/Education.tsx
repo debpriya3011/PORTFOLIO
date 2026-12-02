@@ -205,15 +205,15 @@ function EducationCard({ item, index }: { item: EducationItem; index: number }) 
               {item.degree}{(item.fieldOfStudy || item.field_of_study) && `, ${item.fieldOfStudy || item.field_of_study}`}
             </p>
           )}
-          <div className="flex items-center gap-3 mt-2 text-xs font-mono text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-2 mt-2 text-xs font-mono text-muted-foreground">
             {duration && (
-              <span className="flex items-center gap-1.5">
+              <span className="flex shrink-0 items-center gap-1.5 whitespace-nowrap">
                 <Calendar className="w-3.5 h-3.5 text-sky-500" />
                 {duration}
               </span>
             )}
             {item.grade && (
-              <span className="px-2 py-0.5 rounded-md bg-muted border border-border text-foreground/80 text-[11px] font-mono">
+              <span className="shrink-0 whitespace-nowrap px-2 py-0.5 rounded-md bg-muted border border-border text-foreground/80 text-[11px] font-mono">
                 Grade: {item.grade}
               </span>
             )}

@@ -162,21 +162,21 @@ export default function Guides() {
                 )}
 
                 <div>
-                  <div className="flex items-center justify-between mb-3">
-                    <span className={`px-2.5 py-0.5 rounded-md text-[10px] font-mono font-semibold ${isSelected
+                  <div className="flex flex-wrap items-center gap-2 mb-3">
+                    <span className={`shrink-0 px-2.5 py-0.5 rounded-md text-[10px] font-mono font-semibold ${isSelected
                       ? 'bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20'
                       : 'bg-muted border border-border/60 text-muted-foreground'
                       }`}>
                       {guide.badge}
                     </span>
-                    <div className="flex items-center gap-2">
+                    <div className="ml-auto flex shrink-0 items-center gap-2">
                       {guide.liveUrl && (
-                        <span className="flex items-center gap-1 text-[10px] font-mono font-medium text-foreground/80 bg-muted border border-border px-2 py-0.5 rounded-md">
+                        <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[10px] font-mono font-medium text-foreground/80 bg-muted border border-border px-2 py-0.5 rounded-md">
                           <ExternalLink className="w-3 h-3 text-sky-500" />
                           {guide.liveUrl.includes('github.com') ? 'GitHub' : 'Live App'}
                         </span>
                       )}
-                      <span className="text-[10px] font-mono text-muted-foreground font-medium px-2 py-0.5 rounded-md bg-muted/60 border border-border/60">
+                      <span className="shrink-0 whitespace-nowrap text-[10px] font-mono text-muted-foreground font-medium px-2 py-0.5 rounded-md bg-muted/60 border border-border/60">
                         {guide.difficulty}
                       </span>
                     </div>
