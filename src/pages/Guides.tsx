@@ -26,7 +26,7 @@ export default function Guides() {
   const [activeTab, setActiveTab] = useState<'architecture' | 'downloads' | 'placeholders' | 'code'>('architecture');
   const [copiedIndex, setCopiedIndex] = useState<number | null>(null);
   const [searchQuery, setSearchQuery] = useState('');
-  const [selectedTag, setSelectedTag] = useState<string>('All');
+  const [selectedFilter, setSelectedFilter] = useState<string>('All');
   const [loading, setLoading] = useState(true);
   const detailRef = useRef<HTMLDivElement>(null);
 
@@ -37,16 +37,28 @@ export default function Guides() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Collect all unique tags
-  const allTags = ['All', ...Array.from(new Set(automationGuides.flatMap(g => g.tags)))];
+  const filterGroups: Record<string, string[]> = {
+    'All': [],
+    'Python': ['Python', 'PyPI'],
+    'Automation & APIs': ['Automation', 'API', 'n8n', 'Make', 'GraphQL', 'Bot', 'Telegram'],
+    'Data & Finance': ['Data', 'Real Estate', 'Finance', 'CSV', 'Analytics'],
+    'Desktop Apps': ['Desktop', 'Windows', 'EXE'],
+    'Web & Dev Tools': ['Web App', 'Compiler', 'Developer Tools', 'CLI'],
+  };
+
+  const allFilters = Object.keys(filterGroups);
 
   const filteredGuides = automationGuides.filter(guide => {
     const matchesSearch = guide.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       guide.subtitle.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      guide.category.toLowerCase().includes(searchQuery.toLowerCase()) ||
       guide.tags.some(t => t.toLowerCase().includes(searchQuery.toLowerCase()));
 
-    const matchesTag = selectedTag === 'All' || guide.tags.includes(selectedTag);
-    return matchesSearch && matchesTag;
+    const keywords = filterGroups[selectedFilter] ?? [];
+    const searchableText = [guide.category, guide.badge, ...guide.platforms, ...guide.tags].join(' ').toLowerCase();
+    const matchesFilter = selectedFilter === 'All' || keywords.some(kw => searchableText.includes(kw.toLowerCase()));
+
+    return matchesSearch && matchesFilter;
   });
 
   const handleCopyCode = (code: string, index: number) => {
@@ -110,18 +122,18 @@ export default function Guides() {
           />
         </div>
 
-        {/* Tag Pills */}
-        <div className="flex items-center gap-1.5 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0 scrollbar-none">
-          {allTags.map((tag) => (
+        {/* Broad Filter Pills */}
+        <div className="flex items-center gap-1.5 overflow-x-auto sm:flex-wrap w-full sm:w-auto pb-2 sm:pb-0 scrollbar-none">
+          {allFilters.map((filter) => (
             <button
-              key={tag}
-              onClick={() => setSelectedTag(tag)}
-              className={`px-3 py-1.5 rounded-lg text-xs font-medium font-mono whitespace-nowrap transition-all ${selectedTag === tag
+              key={filter}
+              onClick={() => setSelectedFilter(filter)}
+              className={`px-3 py-1.5 rounded-lg text-xs font-medium font-mono whitespace-nowrap transition-all ${selectedFilter === filter
                 ? 'bg-sky-500 text-white shadow-xs font-semibold'
                 : 'bg-card border border-border text-muted-foreground hover:text-foreground hover:border-sky-500/30'
                 }`}
             >
-              {tag}
+              {filter}
             </button>
           ))}
         </div>
@@ -173,7 +185,7 @@ export default function Guides() {
                       {guide.liveUrl && (
                         <span className="flex shrink-0 items-center gap-1 whitespace-nowrap text-[10px] font-mono font-medium text-foreground/80 bg-muted border border-border px-2 py-0.5 rounded-md">
                           <ExternalLink className="w-3 h-3 text-sky-500" />
-                          {guide.liveUrl.includes('github.com') ? 'GitHub' : 'Live App'}
+                          {guide.liveUrl.includes('github.com') ? 'GitHub' : guide.liveUrl.includes('pypi.org') ? 'PyPI' : 'Live App'}
                         </span>
                       )}
                       <span className="shrink-0 whitespace-nowrap text-[10px] font-mono text-muted-foreground font-medium px-2 py-0.5 rounded-md bg-muted/60 border border-border/60">
@@ -281,7 +293,9 @@ export default function Guides() {
                   <ExternalLink className="w-4 h-4" />
                   {selectedGuide.liveUrl.includes('github.com')
                     ? 'View Source Repository (GitHub)'
-                    : `Launch Live Web App (${selectedGuide.title.split('—')[0].trim()})`}
+                    : selectedGuide.liveUrl.includes('pypi.org')
+                      ? `View Package on PyPI (${selectedGuide.title.split('—')[0].trim()})`
+                      : `Launch Live Web App (${selectedGuide.title.split('—')[0].trim()})`}
                 </a>
               </div>
             )}
