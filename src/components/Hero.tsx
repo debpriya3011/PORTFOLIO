@@ -86,9 +86,9 @@ export default function Hero() {
             >
               <Link
                 to="/guides"
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 hover:bg-sky-500/15 transition-colors"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-card/80 text-foreground/80 border border-border/80 hover:border-foreground/30 transition-colors"
               >
-                <Workflow className="w-3.5 h-3.5" />
+                <Workflow className="w-3.5 h-3.5 text-muted-foreground" />
                 <span>Explore Blueprints</span>
               </Link>
               <Link

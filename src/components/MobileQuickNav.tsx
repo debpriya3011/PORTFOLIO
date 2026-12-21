@@ -38,9 +38,9 @@ export default function MobileQuickNav() {
         >
           <Link
             to="/guides"
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium bg-sky-500/10 text-sky-600 dark:text-sky-400 hover:bg-sky-500/20 transition-colors"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-medium text-foreground/80 hover:bg-accent transition-colors"
           >
-            <Workflow className="w-3.5 h-3.5" />
+            <Workflow className="w-3.5 h-3.5 text-muted-foreground" />
             <span>Blueprints</span>
           </Link>
           <Link
