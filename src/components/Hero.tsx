@@ -1,6 +1,7 @@
 import { motion } from 'framer-motion';
+import { Link } from 'react-router-dom';
 import { Button } from '@/components/ui/button';
-import { ArrowDown, Download } from 'lucide-react';
+import { ArrowDown, Download, Workflow, FileText } from 'lucide-react';
 import WorkflowVisualization from './WorkflowVisualization';
 
 export default function Hero() {
@@ -74,6 +75,29 @@ export default function Hero() {
                 <Download className="mr-2 w-4 h-4" />
                 View Resume
               </Button>
+            </motion.div>
+
+            {/* Mobile Quick-Access Chips */}
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6 }}
+              className="flex md:hidden items-center justify-center gap-2.5 mt-4"
+            >
+              <Link
+                to="/guides"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-sky-500/10 text-sky-600 dark:text-sky-400 border border-sky-500/20 hover:bg-sky-500/15 transition-colors"
+              >
+                <Workflow className="w-3.5 h-3.5" />
+                <span>Explore Blueprints</span>
+              </Link>
+              <Link
+                to="/posts"
+                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-medium bg-card/80 text-foreground/80 border border-border/80 hover:border-foreground/30 transition-colors"
+              >
+                <FileText className="w-3.5 h-3.5 text-muted-foreground" />
+                <span>Latest Posts</span>
+              </Link>
             </motion.div>
 
             {/* Stats */}

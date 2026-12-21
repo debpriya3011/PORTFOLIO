@@ -5,6 +5,7 @@ import Education from '@/components/Education';
 import Contact from '@/components/Contact';
 import Footer from '@/components/Footer';
 import PostsWidget from '@/components/PostsWidget';
+import MobileQuickNav from '@/components/MobileQuickNav';
 
 export default function Home() {
   return (
@@ -16,6 +17,7 @@ export default function Home() {
       <Contact />
       <Footer />
       <PostsWidget />
+      <MobileQuickNav />
     </main>
   );
 }
